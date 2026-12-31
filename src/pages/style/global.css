@@ -1,5 +1,30 @@
+/* Google Fonts: Play, plus look-alikes for Bodoni and Century Gothic (must stay at the top) */
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,700;1,800&family=Caveat:wght@700&family=Play:wght@400;700&family=Questrial&display=swap");
+
+/* Your own Poster Bodoni file: put it in the "fonts" folder */
+@font-face{
+  font-family:"Poster Bodoni";
+  src:local("PosterBodoni It BT Bold"),local("PosterBodoniBT-BoldItalic"),url("../../fonts/PosterBodoni-BoldItalic.ttf") format("truetype");
+  font-weight:700 900;
+  font-style:italic;
+  font-display:swap;
+}
+/* Your "Running for a cause" file: put it in the "fonts" folder */
+@font-face{
+  font-family:"Running Cause";
+  src:local("Running for a cause"),local("Runningforacause"),url("../../fonts/RunningForACause.ttf") format("truetype");
+  font-display:swap;
+}
+
 /* SHARED */
 body{margin:0}
+
+:root{
+  --font-title:"Poster Bodoni","Bodoni Moda",Georgia,serif;
+  --font-accent:"Running Cause",Caveat,cursive;
+  --font-label:Play,"Noto Sans Myanmar",sans-serif;
+  --font-text:"Century Gothic",CenturyGothic,AppleGothic,Questrial,sans-serif;
+}
 
 /* =====================================================
    CONTACT PAGE  (every rule starts with .sh-contact)
@@ -265,3 +290,32 @@ body{margin:0}
   .ms .ms-strip,.ms .ms-fill{transition:none}
   .ms .ms-fade{animation:none}
 }
+
+
+/* =====================================================
+   FONTS  (keep this part at the bottom)
+   ===================================================== */
+/* Normal text: Century Gothic */
+.sh-contact,.hs,.ms{font-family:var(--font-text)}
+
+/* Big titles: Poster Bodoni Italic Bold */
+.sh-contact h1,.hs h1,.hs h1 em,.ms .ms-year,.ms .ms-title{font-family:var(--font-title);font-style:italic;font-weight:800}
+
+/* Labels, badges and buttons: Play */
+.sh-contact h2,.sh-contact .sh-view,.sh-contact .sh-viber,.sh-contact .sh-btn,
+.hs button .text,.hs .hs-card h2,
+.ms h2,.ms .ms-count,.ms .ms-tag,.ms .ms-years button{font-family:var(--font-label);font-style:normal}
+
+/* "Find Us" under the contact headline */
+
+/* Handwritten accent, only for two short phrases: Running for a cause */
+.sh-contact .sh-find,.hs .hs-badge,.sf .sf-mark .sf-text{font-family:var(--font-accent);font-style:normal;font-weight:700;letter-spacing:0}
+.sh-contact .sh-find{display:inline-block;font-size:1.1em;color:#8a732a}
+.hs .hs-badge{font-size:max(17px,1.7cqw);line-height:1.2}
+
+/* Footer: same family of fonts */
+.sf .sf-contact{font-family:var(--font-text)}
+.sf .sf-nav{font-family:var(--font-label)}
+
+/* Play labels: a little space between capital letters */
+.sh-contact h2,.ms h2,.ms .ms-tag{letter-spacing:.06em}

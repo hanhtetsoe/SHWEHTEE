@@ -3,52 +3,81 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SHWEHTEE Printing</title>
+  <title>SHWEHTEE PRINTING</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="../style/navbar.css">
+  <link rel="stylesheet" href="../style/navbar.css" />
 </head>
 <body>
 
- 
   <header class="navbar" id="navbar">
     <div class="navbar__inner">
 
-   
-      <a href="#" class="brand" aria-label="SHWEHTEE Printing">
-        <img class="brand__logo" src="./src/logo.png" alt="" width="56" height="56" />
-        <span class="brand__name">SHWEHTEE</span>
-        <span class="brand__sub" data-i18n="brandSub">PRINTING</span>
+      <a href="#" class="navbar__brand">
+        <img class="navbar__logo" src="../../images/shwehtee.png" alt="" width="48" height="48" />
+        <span class="navbar__title">
+          <span class="navbar__name">SHWEHTEE</span>
+          <span class="navbar__sub">PRINTING</span>
+        </span>
       </a>
 
-     
-      <nav class="menu" id="menu" aria-label="Main navigation">
-        <ul class="menu__list">
-          <li><a href="#"     class="menu__link is-active" data-i18n="home" aria-current="page">Home</a></li>
-          <li><a href="#"  class="menu__link" data-i18n="history">History</a></li>
-          <li><a href="#" class="menu__link" data-i18n="services">Services</a></li>
-          <li><a href="#"  class="menu__link" data-i18n="contact">Contact</a></li>
-        </ul>
-      
-      </nav>
+      <div class="navbar__desktop">
+        <nav class="navbar__track" aria-label="Main navigation">
+          <span class="navbar__pill" aria-hidden="true"></span>
+        <a href="#" class="navbar__link is-active">
+          <span class="roll">
+            <span class="roll__text" data-en="Home" data-mm="ပင်မစာမျက်နှာ">Home</span>
+            <span class="roll__text roll__text--hover" aria-hidden="true" data-en="Home" data-mm="ပင်မစာမျက်နှာ">Home</span>
+          </span>
+        </a>
+        <a href="history.html" class="navbar__link">
+          <span class="roll">
+            <span class="roll__text" data-en="History" data-mm="သမိုင်းကြောင်း">History</span>
+            <span class="roll__text roll__text--hover" aria-hidden="true" data-en="History" data-mm="သမိုင်းကြောင်း">History</span>
+          </span>
+        </a>
+        <a href="#" class="navbar__link">
+          <span class="roll">
+            <span class="roll__text" data-en="Services" data-mm="ဝန်ဆောင်မှုများ">Services</span>
+            <span class="roll__text roll__text--hover" aria-hidden="true" data-en="Services" data-mm="ဝန်ဆောင်မှုများ">Services</span>
+          </span>
+        </a>
+        <a href="contact.html" class="navbar__link">
+          <span class="roll">
+            <span class="roll__text" data-en="Contact" data-mm="ဆက်သွယ်ရန်">Contact</span>
+            <span class="roll__text roll__text--hover" aria-hidden="true" data-en="Contact" data-mm="ဆက်သွယ်ရန်">Contact</span>
+          </span>
+        </a>
+        </nav>
 
-      
-      <div class="navbar__actions">
-       
-
-        <button class="lang" id="langToggle" type="button" aria-label="Switch language" aria-pressed="false">
-          <span class="lang__opt is-active" data-lang="en">EN</span>
-          <span class="lang__opt" data-lang="mm">MM</span>
-        </button>
-
-        <button class="burger" id="burger" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">
-          <span></span><span></span><span></span>
-        </button>
+        <div class="lang" data-lang="EN" role="group" aria-label="Language">
+          <span class="lang__thumb" aria-hidden="true"></span>
+          <button type="button" class="lang__btn" data-value="EN">EN</button>
+          <button type="button" class="lang__btn" data-value="MM">MM</button>
+        </div>
       </div>
 
+      <!-- phone: menu button, then EN / MM -->
+      <div class="navbar__mobile">
+        <button class="navbar__burger" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="drawer">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="lang" data-lang="EN" role="group" aria-label="Language">
+          <span class="lang__thumb" aria-hidden="true"></span>
+          <button type="button" class="lang__btn" data-value="EN">EN</button>
+          <button type="button" class="lang__btn" data-value="MM">MM</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="navbar__drawer" id="drawer">
+      <a href="#" class="navbar__mlink is-active" data-en="Home" data-mm="ပင်မစာမျက်နှာ">Home</a>
+      <a href="history.html" class="navbar__mlink" data-en="History" data-mm="သမိုင်းကြောင်း">History</a>
+      <a href="#" class="navbar__mlink" data-en="Services" data-mm="ဝန်ဆောင်မှုများ">Services</a>
+      <a href="contact.html" class="navbar__mlink" data-en="Contact" data-mm="ဆက်သွယ်ရန်">Contact</a>
     </div>
   </header>
 

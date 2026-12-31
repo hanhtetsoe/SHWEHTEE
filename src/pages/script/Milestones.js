@@ -6,16 +6,21 @@
 
   // These texts are EXAMPLES. Write your own story and use your own photos.
   const MILESTONES = [
-    { year: "2023", tag: "Origin", label: "The beginning", title: "Your first milestone",
-      text: "Write what happened in 2014.", photo: "../../images/mileone (1).jpg" },
-    { year: "2024", tag: "Growth", label: "Growing", title: "Your second milestone",
-      text: "Write what happened in 2015.", photo: "../../images/mileone (2).jpg" },
-    { year: "2025", tag: "Machines", label: "New machines", title: "Your third milestone",
-      text: "Write what happened in 2016.", photo: "../../images/mileone (3).jpg" },
-    { year: "2026", tag: "Factory", label: "Expansion", title: "Your fourth milestone",
-      text: "Write what happened in 2017.", photo: "../../images/mileone (1).jpg" },
-    { year: "2027", tag: "Quality", label: "Better quality", title: "Your fifth milestone",
-      text: "Write what happened in 2018.", photo: "../../images/mileone (1).jpg" }
+    { year: "Our Home", tag: "Facility", label: "Our facility", title: "Built for big jobs",
+      text: "Our spacious facility brings production and delivery together in one place.",
+      photo: "../../images/mileone.jpg" },
+    { year: "Our People", tag: "Team", label: "Our team", title: "Skilled hands, careful work",
+      text: "Our finishing team folds, checks and packs each order with care.",
+      photo: "../../images/miletwo.jpg" },
+    { year: "Technology", tag: "Machines", label: "Our presses", title: "Power behind every print",
+      text: "Our multi-colour offset press delivers rich colour across large print runs.",
+      photo: "../../images/milethree.jpg" },
+    { year: "Quality", tag: "Control", label: "Quality control", title: "Checked at every step",
+      text: "Our operators closely monitor colour and detail while the press runs.",
+      photo: "../../images/milefour.jpg" },
+    { year: "Service", tag: "Support", label: "Customer care", title: "Working closely with you",
+      text: "Our team reviews every job carefully, from first proof to final order.",
+      photo: "../../images/milefive.jpg" }
   ];
 
   const root = document.getElementById("milestones");

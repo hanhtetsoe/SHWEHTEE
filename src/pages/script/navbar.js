@@ -1,92 +1,88 @@
-
 (() => {
   'use strict';
 
-
-  const translations = {
-    en: {
-      brandSub:  'PRINTING',
-      home:      'Home',
-      history:   'History',
-      services:  'Services',
-      contact:   'Contact',
-      contactUs: 'Contact Us',
-    },
-    mm: {
-      brandSub:  'ပုံနှိပ်တိုက်',
-      home:      'ပင်မစာမျက်နှာ',
-      history:   'သမိုင်း',
-      services:  'ဝန်ဆောင်မှုများ',
-      contact:   'ဆက်သွယ်ရန်',
-      contactUs: 'ဆက်သွယ်ပါ',
-    },
-  };
-
+  const navbar = document.getElementById('navbar');
+  const track  = navbar.querySelector('.navbar__track');
+  const pill   = navbar.querySelector('.navbar__pill');
+  const links  = Array.from(navbar.querySelectorAll('.navbar__link'));
+  const mlinks = Array.from(navbar.querySelectorAll('.navbar__mlink'));
+  const langs  = navbar.querySelectorAll('.lang');
+  const burger = navbar.querySelector('.navbar__burger');
+  const drawer = navbar.querySelector('.navbar__drawer');
   const STORAGE_KEY = 'shwehtee-lang';
 
+  /* ---------- sliding pill ---------- */
+  let hovered = null;
 
-  const langBtn  = document.getElementById('langToggle');
-  const langOpts = langBtn.querySelectorAll('.lang__opt');
-  const burger   = document.getElementById('burger');
-  const menu     = document.getElementById('menu');
-  const links    = document.querySelectorAll('.menu__link');
-
-
-  const state = { lang: 'en' };
-
-
-  function render() {
-    const dict = translations[state.lang];
-
-    document.documentElement.lang = state.lang === 'mm' ? 'my' : 'en';
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const text = dict[el.dataset.i18n];
-      if (text) el.textContent = text;
-    });
-
-    langOpts.forEach(opt => opt.classList.toggle('is-active', opt.dataset.lang === state.lang));
-    langBtn.setAttribute('aria-pressed', String(state.lang === 'mm'));
-    langBtn.setAttribute('aria-label',
-      state.lang === 'en' ? 'Switch language to Myanmar' : 'Switch language to English');
+  function movePill() {
+    if (!hovered) return;
+    pill.style.width = hovered.offsetWidth + 'px';
+    pill.style.transform = 'translate3d(' + hovered.offsetLeft + 'px, -50%, 0)';
+    pill.classList.add('is-visible');
   }
 
-  function setLang(lang) {
-    state.lang = lang;
-    try { localStorage.setItem(STORAGE_KEY, lang); } catch (_) {}
-    render();
-  }
-
-  langBtn.addEventListener('click', () => setLang(state.lang === 'en' ? 'mm' : 'en'));
-
-
-  function setMenu(open) {
-    menu.classList.toggle('is-open', open);
-    burger.setAttribute('aria-expanded', String(open));
-  }
-
-  burger.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
-
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-  document.addEventListener('click', e => {
-    if (!e.target.closest('#navbar')) setMenu(false);
-  });
-  window.matchMedia('(min-width: 961px)').addEventListener('change', () => setMenu(false));
-
- 
   links.forEach(link => {
+    ['mouseenter', 'focus'].forEach(type => link.addEventListener(type, () => {
+      hovered = link;
+      movePill();
+    }));
+  });
+
+  function hidePill() {
+    hovered = null;
+    pill.classList.remove('is-visible');
+  }
+  track.addEventListener('mouseleave', hidePill);
+  track.addEventListener('focusout', e => { if (!track.contains(e.relatedTarget)) hidePill(); });
+  window.addEventListener('resize', movePill);
+
+  /* ---------- current page ---------- */
+  function setActive(index) {
+    [links, mlinks].forEach(list =>
+      list.forEach((el, i) => el.classList.toggle('is-active', i === index)));
+  }
+
+  [links, mlinks].forEach(list => list.forEach((link, i) => {
     link.addEventListener('click', e => {
-      e.preventDefault(); // no sections exist yet
-      links.forEach(l => { l.classList.remove('is-active'); l.removeAttribute('aria-current'); });
-      link.classList.add('is-active');
-      link.setAttribute('aria-current', 'page');
+      if (link.getAttribute('href') === '#') e.preventDefault(); // no page yet
+      setActive(i);
       setMenu(false);
     });
+  }));
+
+  const file = location.pathname.split('/').pop();
+  links.forEach((link, i) => {
+    if (link.getAttribute('href') === file) setActive(i);
   });
 
+  /* ---------- phone menu ---------- */
+  function setMenu(open) {
+    drawer.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+  }
+  burger.addEventListener('click', () => setMenu(!drawer.classList.contains('is-open')));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  document.addEventListener('click', e => { if (!navbar.contains(e.target)) setMenu(false); });
 
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved && translations[saved]) state.lang = saved;
-  } catch (_) {}
-  render();
+  /* ---------- EN / MM ---------- */
+  function setLanguage(lang) {
+    document.documentElement.lang = lang === 'MM' ? 'my' : 'en';
+    langs.forEach(box => box.setAttribute('data-lang', lang));
+    langs.forEach(box => box.querySelectorAll('.lang__btn').forEach(btn =>
+      btn.setAttribute('aria-pressed', String(btn.dataset.value === lang))));
+    document.querySelectorAll('[data-en][data-mm]').forEach(el => {
+      el.textContent = lang === 'MM' ? el.dataset.mm : el.dataset.en;
+    });
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (_) {}
+    requestAnimationFrame(movePill);
+  }
+
+  langs.forEach(box => box.addEventListener('click', e => {
+    const btn = e.target.closest('.lang__btn');
+    if (btn) setLanguage(btn.dataset.value);
+  }));
+
+  let saved = 'EN';
+  try { if (localStorage.getItem(STORAGE_KEY) === 'MM') saved = 'MM'; } catch (_) {}
+  setLanguage(saved);
 })();
